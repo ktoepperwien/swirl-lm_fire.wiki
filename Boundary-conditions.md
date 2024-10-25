@@ -10,10 +10,13 @@ For the example fire spread simulation, the following command line flags can be 
 
 
 # Immersed boundary methods
+> [!warning]
+> Immersed boundary methods are currently incompatible with Rhie-Chow correction since this correction term assumes *constant* grid spacing.
+> However, the immersed boundary violates this assumption (distance between the immersed boundary and a given grid node, e.g., ghost point is smaller than the grid spacing $$\Delta x$$), and results in a non-physical correction term around the immersed boundary.
+> As a consequence, pressure and transported scalar properties (i.e., temperature, species) will exhibit oscillations/wiggles around the immersed boundary.
 
 ## Direct forcing method
-> [!warning]
-> Incompatible with Rhie-Chow correction!
+
 
 ## Ghost point method
 🚧 Testing...
