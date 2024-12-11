@@ -16,7 +16,7 @@ The velocity data on this cut-plane is subsequently used as temporally varying i
 For example, if we need a turbulent inflow profile for a (production) simulation of a turbulent boundary layer which we wish to run for 10 flow-through times, we need to collect turbulent velocity data from a precursor simulation for at least 10 flow-through times.
 This procedure will ensure unique inflow profiles for the production run. If we collect data for _e.g.,_ 2 flow-through times only, the inflow profiles for the production run will repeat after every 2 flow-through times. Therefore, it is generally more desirable to run the precursor simulations for at least the duration of the final production run to ensure unique inflow profiles.
 
-![Turbulent inflow profile generation](docs/turbulent_inflow.png)
+![Turbulent inflow profile generation](https://github.com/ktoepperwien/swirl-lm_fire/blob/main/docs/turbulent_inflow.png)
 
 ### Step 1: Precursor simulation with perturbed temperature profile
 First, we run a precursor simulation with a perturbed temperature profile. Small perturbations in temperature induce buoyant flow perturbations and artificially perturb the flow field. The domain is set to be periodic in streamwise direction, i.e.,
