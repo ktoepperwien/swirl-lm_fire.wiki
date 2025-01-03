@@ -53,7 +53,33 @@ helper_var_keys: "INFLOW_W"
 ```
 
 ### Step 3: Production run with turbulent inflow profile
-🚧 _Coming soon..._
+🚧 _Work in progress..._
+
+`start_step_id` should be the same as the loading step ID specified under `GCS_LOAD_DIR`.
+```
+pre_post_process_info {                                                                                                                   
+  from_config {                                                                    
+    apply_preprocess: true                                                         
+    preprocess_step_id: 0                                                          
+    preprocess_periodic: false 
+  }
+}
+boundary_models { 
+  simulated_inflow {                                                               
+    inflow_dim: 0                                                                  
+    enforcement {                                                                  
+      inflow_data_dir: "" # UNUSED                                                 
+      inflow_data_prefix: "" # UNUSED                                              
+      inflow_data_step: 42 # UNUSED                                                
+      face: 0                                                                      
+    }                                                                              
+    nt: 5000                                                                       
+    start_step_id: <STEP_ID_OF_LOADING_STEP>                                                         
+    delta_t: 1e-1                                                                  
+  }
+}
+```
+
 
 # Immersed boundary methods
 > [!warning]
