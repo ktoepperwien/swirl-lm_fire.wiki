@@ -1,6 +1,8 @@
 Welcome to the swirl-lm_fire wiki!
 
 # User's corner
+* Getting started on Cloud
+  * [Spawning TPUs on Cloud](Spawning TPUs on Cloud)
 * Boundary conditions
   * Immersed boundary methods
     * [Direct forcing method](Boundary-conditions#direct-forcing-method)
