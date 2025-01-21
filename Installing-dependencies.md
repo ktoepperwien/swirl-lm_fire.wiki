@@ -10,3 +10,7 @@ git checkout c53c46b3b721b507d0bcc1155427510005fa10d9
 pip3 install .                                                                     
 cd ~
 ```
+
+As an alternative, you may pull the Swirl-Dynamics source code from GitHub and change the required Python version in the `pyproject.toml` to `requires-python = ">=3.10"`. Save the file, then compile and build with:
+
+    $ pip3 install .
