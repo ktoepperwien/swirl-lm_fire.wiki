@@ -13,3 +13,4 @@ Welcome to the swirl-lm_fire wiki!
 # Developer's corner
 * Boundary conditions
   * [Randomly perturb inlet condition for a scalar](Development-of-boundary-conditions#randomly-perturb-a-scalar-field)
+  * [Computational grid](Grid)
