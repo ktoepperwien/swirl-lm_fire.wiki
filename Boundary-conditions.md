@@ -53,9 +53,12 @@ helper_var_keys: "INFLOW_W"
 ```
 
 ### Step 3: Production run with turbulent inflow profile
-🚧 _Work in progress..._
-
-`start_step_id` should be the same as the loading step ID specified under `GCS_LOAD_DIR`.
+To impose the previously recorded velocity profiles as inflow profiles in a separate simulation (which may also have different terrain, but *must* have the same overall domain dimensions and partitioning), we setup a new run as follows.
+1. In `simulated_inflow`, we replace the `generation` block by `enforcement` as shown below. Note that `inflow_data_{dir,prefix,step}` are unused! 
+2. `nt` and `delta_t` remain unchanged.
+3. `start_step_id` should be the same as the start step ID specified by the `--start_step` flag. For example, if we wish to start the simulation with enforced turbulent inflow profiles (which we previously recorded) at a `--start_step=0`, the simulation step counter will start at 0, regardless of the specified loading step! The `--loading_step` should, however, designate the step from which we wish to use the recorded turbulent inflow profiles.
+4. We keep all `helper_var_keys` of the recorded inflow profiles (i.e., `INFLOW_U`, `INFLOW_V`, `INFLOW_W`, and other scalars that may have been recorded).
+5. Since it is possible to enforce the recorded turbulent inflow profile on a domain with *different* terrain (i.e., different from the flat surface boundary layer simulation we used to record velocity profiles), we need to specify which fields we wish to load from the `--loading_step`.
 ```
 pre_post_process_info {                                                                                                                   
   from_config {                                                                    
@@ -74,10 +77,23 @@ boundary_models {
       face: 0                                                                      
     }                                                                              
     nt: 5000                                                                       
-    start_step_id: <STEP_ID_OF_LOADING_STEP>                                                         
+    start_step_id: <STEP_ID_OF_START_STEP_SPECIFIED_BY_FLAG>                                                         
     delta_t: 1e-1                                                                  
   }
 }
+
+helper_var_keys: "INFLOW_U"                                                        
+helper_var_keys: "INFLOW_V"                                                        
+helper_var_keys: "INFLOW_W"
+
+# Load these fields from the --loading_step
+states_from_file: "INFLOW_U"                                                   
+states_from_file: "INFLOW_V"                                                   
+states_from_file: "INFLOW_W"
+
+# Optionally, also load turbulent velocity profiles as initial conditions
+states_from_file: "u"
+states_from_file: "u"
 ```
 
 
