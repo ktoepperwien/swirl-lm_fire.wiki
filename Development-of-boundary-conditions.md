@@ -7,7 +7,7 @@ For example, to perturb the inlet temperature, we first generate a full 3D field
 the initial scalar field won't be perturbed! 
 Rather, the perturbations will be convected with the flow starting from the inlet.
 In the example below, we perturb the inlet temperature during initialization.
-```
+```python
     if self.fire_utils.t_var in self.config.transport_scalars_names:                 
       # Generate a full 3D field with a randomly perturbed temperature field.        
       # The yz-plane at x = 0 m is then used as an inflow condition for              
