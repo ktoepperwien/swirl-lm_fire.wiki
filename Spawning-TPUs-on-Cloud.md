@@ -1,5 +1,5 @@
-To spawn a TPU-pod on GCP, the following script can be used. It spawns a v3-TPU-pod with 8 cores in the zone `us-central1-a`, and attaches a VM to it. The VM will have TensorFlow 2.16.1 preinstalled. 
-```
+To spawn a TPU-pod on GCP, the following script can be used. It spawns a v3-TPU-pod with 8 cores in the zone `us-central1-a`, and attaches a VM to it. The VM will have TensorFlow 2.19.0 preinstalled. 
+```shell
 #!/bin/bash                                                                        
                                                                                  
 PROJECT=<YOUR_PROJECT_ID>                                                            
@@ -11,7 +11,7 @@ TPU_FLAGS='--xla_jf_conv_full_precision=true'
 echo "Spawning ${TPU} (${TYPE}) in zone ${ZONE}"                                   
                                                                                    
 gcloud compute tpus tpu-vm create $TPU --project=$PROJECT --zone=$ZONE \           
---accelerator-type=$TYPE --version=tpu-vm-tf-2.16.1-pod-se \                       
+--accelerator-type=$TYPE --version=tpu-vm-tf-2.19.0-pod-se \                       
 --metadata="tensorflow-env-vars=-e LIBTPU_INIT_ARGS='$TPU_FLAGS' -e TPU_VMODULE=execute=2"
 ```
 
