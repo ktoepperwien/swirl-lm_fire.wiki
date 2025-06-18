@@ -29,8 +29,8 @@ gcloud compute tpus tpu-vm create $TPU --project=$PROJECT --zone=$ZONE \
 >          [[{{node disconnect_tpu_host/_1}}]]
 > ```
 > If possible, use TensorFlow version `tpu-vm-tf-2.17.0-pod-se` (with TPU `v3`).
-> In the `pyproject.toml` of `swrillm`, modify the `dependencies` as follows:
+> In the `pyproject.toml` of `swirllm`, modify the `dependencies` as follows:
 > 1. Replace the last entry in the dependency list (`"tensorflow"`) with `"tensorflow==2.17.0"`. 
-> 2. Execute the setup (and ignore possible dependency conflicts related to `ml_dtypes`.
+> 2. Execute the setup (and ignore possible dependency conflicts related to `ml_dtypes`).
 > 
 > Note: This workaround should become obsolete once [this bug](https://github.com/tensorflow/tensorflow/issues/93618) in TensorFlow 2.19.0 is fixed.
