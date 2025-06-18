@@ -1,12 +1,18 @@
 The following errors may be encountered and can be solved as detailed in each section.
 
-## `initialize_tpu_system(resolver)` error / RET_CHECK failure
+## `initialize_tpu_system(resolver)` error / RET_CHECK failure with TensorFlow 2.19.0
 At initialization of a TPU, the following error may occur:
 ```
 tensorflow.python.framework.errors_impl.InternalError: {{function_node __inference__tpu_init_fn_582}} RET_CHECK failure (learning/45eac/google/xla/tpu_node_interfaces.cc:432) *platform
          [[{{node disconnect_tpu_host/_1}}]]
 ```
-This appears to be a compatibility problem between older TPU version (`v2` and `v3`) and recent TensorFlow versions (`2.19.0`). If you encounter this error, try spawning a TPU-pod with `tpu-vm-tf-2.17.0-pod-se`. See instructions in [Spawning TPUs on Cloud](Spawning-TPUs-on-Cloud).
+This is a [known bug in TensorFlow version `2.19.0`](https://github.com/tensorflow/tensorflow/issues/93618). If you encounter this error, try spawning a TPU-pod with `tpu-vm-tf-2.17.0-pod-se`. See instructions in [Spawning TPUs on Cloud](Spawning-TPUs-on-Cloud).
+In short:
+> In the `pyproject.toml` of `swirllm`, modify the `dependencies` as follows:
+> 1. Replace the last entry in the dependency list (`"tensorflow"`) with `"tensorflow==2.17.0"`. 
+> 2. Execute the `setup.sh` (and ignore possible dependency conflicts related to `ml_dtypes`) as instructed in the [official swirllm repo](https://github.com/google-research/swirl-lm).
+> 
+> Note: This workaround should become obsolete once [this bug](https://github.com/tensorflow/tensorflow/issues/93618) in TensorFlow 2.19.0 is fixed.
 
 ## SliceBuilder error
 Upon initialization of a TPU-pod, the following error may occur at every _other_ run:
