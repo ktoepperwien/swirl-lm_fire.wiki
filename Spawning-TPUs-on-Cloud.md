@@ -23,9 +23,14 @@ gcloud compute tpus tpu-vm create $TPU --project=$PROJECT --zone=$ZONE \
 * Lastly, spawn a TPU-pod with TensorFlow version 2.17.0 (as defined by the `--version`-flag).
 
 > [!warning]
-> As of June 2025, TensorFlow 2.19.0 appears to be incompatible with TPU `v3`! Although `swirllm` does compile with TensorFlow `2.19.0-pod-se`, the TPU initialization will cause an error:
+> As of June 2025, TensorFlow 2.19.0 appears to be incompatible with TPU `v3` and `v4` (see [issue tracker of the official TensorFlow GitHub](https://github.com/tensorflow/tensorflow/issues/93618)). Although `swirllm` does compile with TensorFlow `2.19.0-pod-se`, the TPU initialization will cause an error:
 > ```
 > tensorflow.python.framework.errors_impl.InternalError: {{function_node __inference__tpu_init_fn_582}} RET_CHECK failure (learning/45eac/google/xla/tpu_node_interfaces.cc:432) *platformtensorflow.python.framework.errors_impl.InternalError: {{function_node __inference__tpu_init_fn_582}} RET_CHECK failure (learning/45eac/google/xla/tpu_node_interfaces.cc:432) *platform
 >          [[{{node disconnect_tpu_host/_1}}]]
 > ```
-> If possible, use TensorFlow version `tpu-vm-tf-2.17.0-pod-se` (with TPU `v3`) or try `-pjrt` if using more recent TPUs (*untested!*).
+> If possible, use TensorFlow version `tpu-vm-tf-2.17.0-pod-se` (with TPU `v3`).
+> In the `pyproject.toml` of `swrillm`, modify the `dependencies` as follows:
+> 1. Replace the last entry in the dependency list (`"tensorflow"`) with `"tensorflow==2.17.0"`. 
+> 2. Execute the setup (and ignore possible dependency conflicts related to `ml_dtypes`.
+> 
+> Note: This workaround should become obsolete once [this bug](https://github.com/tensorflow/tensorflow/issues/93618) in TensorFlow 2.19.0 is fixed.
