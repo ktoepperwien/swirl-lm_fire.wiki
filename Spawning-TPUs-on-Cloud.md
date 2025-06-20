@@ -1,3 +1,5 @@
+# Spawn a TPU-pod on GCP
+
 To spawn a TPU-pod on GCP, the following script can be used. It spawns a v3-TPU-pod with 8 cores in the zone `us-central1-a`, and attaches a VM to it. The VM will have TensorFlow 2.17.0 preinstalled. 
 For TPU v2 and v3, be sure to select the *S*tream *E*xecutor (`-se`) API (i.e., `tpu-vm-tf-2.17.0-pod-se`), ****do not use the**** `-pjrt` version (see [documentation on TPU software versions](https://cloud.google.com/tpu/docs/runtimes#tf-v2-v3)).
 ```shell
@@ -34,3 +36,10 @@ gcloud compute tpus tpu-vm create $TPU --project=$PROJECT --zone=$ZONE \
 > 2. Execute the setup (and ignore possible dependency conflicts related to `ml_dtypes`).
 > 
 > Note: This workaround should become obsolete once [this bug](https://github.com/tensorflow/tensorflow/issues/93618) in TensorFlow 2.19.0 is fixed.
+
+# Dependency matrix
+For reference, the following package versions are compatible with the pre-selected TensorFlow version (of the TPU pod). Use these packages (i.e., version-pin the dependencies in the `pyproject.toml`) if dependency conflicts occur.
+
+| TensorFlow | swirl-dynamics  | einops | fancyflags | jax    | jaxlib | scipy  |
+| ---------- | --------------- | ------ | ---------- | ------ | ------ | ------ |
+| 2.16.1     | commit: c53c46b | 0.8.1  | 1.2        | 0.4.34 | 0.4.34 | 1.15.3 |
