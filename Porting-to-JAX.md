@@ -71,9 +71,35 @@ classDiagram
 		+prestep()
 		+step()
 	}
+        	class convection{
+		+convection_term
+	}
+	style convection fill:#d34f10
+	class diffusion{
+		+diffusion_momentum
+		+diffusion_scalar
+	}
+	style diffusion fill:#d34f10
+	class poisson_solver{
+		+poisson_solver_factory
+	}
+	style poisson_solver fill:#d34f10
+	class jacobi_solver{
+		+jacobi_solver_factory
+	}
+	style jacobi_solver fill:#d34f10
+
 	Simulation --> Pressure
 	Simulation --> Velocity
 	Simulation --> Scalars
 	driver -- driver_tpu
 	driver -- Simulation
+
+        	Scalars --> diffusion
+	Velocity --> diffusion
+	Scalars --> convection
+	Velocity --> convection
+
+	Pressure --> poisson_solver
+	poisson_solver --> jacobi_solver
 ```
