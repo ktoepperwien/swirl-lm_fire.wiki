@@ -8,6 +8,7 @@ Welcome to the swirl-lm_fire wiki!
   * Immersed boundary methods
     * [Direct forcing method](Boundary-conditions#direct-forcing-method)
     * [Ghost point method](Boundary-conditions#ghost-point-method)
+* [Ignition methods](Ignition-methods)
 * [Troubleshooting](Troubleshooting)
 
 # Developer's corner
